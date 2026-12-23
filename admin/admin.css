@@ -1,0 +1,50 @@
+*{box-sizing:border-box}body{margin:0;background:#f7f6f3;color:#392f2b;font:16px/1.6 Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+header,.top,.tools,.actions,.rowbar{display:flex;align-items:center;gap:10px}header{padding:0 3vw;height:82px;background:white;border-bottom:1px solid #e7e1db}
+.logo{width:160px;height:59px;overflow:hidden;margin-right:16px}.logo img{display:block;width:107%;margin:-19.9% 0 0 -3.5%}
+#identity{margin-left:auto;font-size:14px;color:#765d54}a{color:inherit;font-size:14px}
+.layout{display:grid;grid-template-columns:215px minmax(420px,1fr) minmax(390px,37%);min-height:calc(100svh - 82px)}
+aside{padding:36px 18px;background:#453733;color:white}aside small{padding:14px;color:#efc8b8}nav{display:grid;gap:6px;margin:16px 0 42px}
+button,input,textarea{font:inherit;color:inherit;border:1px solid #dbd3cd;border-radius:9px;background:white;padding:10px 14px;max-width:100%;min-width:0}
+button{cursor:pointer;font-size:14px;white-space:nowrap;font-weight:600}button:hover{border-color:#885947;background:#f5eae2;color:#443832}button:disabled{opacity:.45}
+nav button{text-align:left;background:none;border:none;font-size:16px;padding:13px}
+nav button.active{background:#f4ddd3;color:#503930}#site{margin-left:14px}
+main{padding:36px clamp(18px,3vw,56px);min-width:0}
+h1{font-size:32px;margin:4px 0 0;letter-spacing:-.05em}
+small,p{font-size:14px;color:#74645b}#hint{margin:8px 0 24px}#add,.tools b,.rowbar b{margin-right:auto}#add{margin-left:auto;margin-right:0}
+.card{background:white;padding:20px;border:1px solid #e8e3de;border-radius:14px;margin-bottom:14px;display:grid;gap:12px;min-width:0}
+.rowbar button{font-size:14px;padding:4px 9px;border:none;color:#865749}
+label{display:grid;gap:5px;font-size:14px;min-width:0}
+input,textarea{font-size:16px;width:100%;background:#fffefd;padding:9px 11px}textarea{min-height:105px;resize:vertical}
+input[type=checkbox]{width:20px;height:20px}.check{display:flex;align-items:center}
+.hours{grid-template-columns:2fr 3fr;padding:14px 18px}.hours .rowbar{grid-column:1/-1}.hours .rowbar b{font-size:14px}
+.actions{position:sticky;bottom:0;background:#f7f6f3;padding:16px 0;justify-content:end;border-top:1px solid #ded8d1;z-index:2}
+#publish,#confirm{background:#694b41;color:white;border-color:#694b41}
+#err{color:#a9301c;position:sticky;bottom:78px;background:#fff0e9;white-space:pre-wrap}
+#err:not(:empty),#demo{padding:10px 18px}#demo{background:#f5dfcf;text-align:center;font-size:14px}
+.thumb{width:100%;max-height:220px;object-fit:contain;background:#f6f5f3;border-radius:8px}
+#screen{position:sticky;top:0;height:calc(100svh - 82px);padding:26px 20px;background:#ebe7e2;min-width:0}
+.tools{max-width:1100px;margin:auto auto 18px}.tools button{padding:7px 12px}.stage{height:calc(100% - 54px);display:flex;justify-content:center}
+iframe{height:100%;background:white;width:min(100%,393px);border:0;border-radius:14px;box-shadow:0 5px 18px #42322418}
+#screen.full{display:block;position:fixed;inset:0;height:100dvh;z-index:5}
+#screen.wide iframe{width:100%}
+body:has(.full){overflow:hidden}
+dialog{border:0;padding:30px;border-radius:16px;width:min(90%,410px);color:inherit}dialog::backdrop{background:#30292088}
+@media(max-width:1080px){.layout{grid-template-columns:190px 1fr}#screen{display:none}}
+@media(max-width:720px){header{height:66px;gap:6px}.logo{width:116px;height:43px;margin-right:5px}header b{font-size:14px}#identity{font-size:0}.layout{display:block}aside{padding:10px}aside small,#site{display:none}nav{grid-template-columns:repeat(3,1fr);margin:0;gap:4px}nav button{text-align:center;padding:9px 2px;font-size:14px}main{padding:20px 14px}button{padding:10px 9px}.actions{gap:5px;justify-content:space-between}.actions button{flex:1;padding:10px 5px}#screen{padding:12px 6px}.tools{padding:0 6px}#device{display:none}.card{padding:14px}.hours{grid-template-columns:1fr 1.5fr}}
+@media(min-width:1081px){#screen{height:calc(100svh - 84px)}#screen.full{height:100dvh}}
+@media(max-width:720px){.actions{bottom:0}#err:not(:empty){bottom:82px}}
+@media(min-width:721px){aside{position:sticky;top:0;align-self:start;min-height:100svh}}
+
+/* 로그인 모달 · 로그아웃 버튼 (무료 관리자 페이지) */
+[hidden]{display:none!important}
+#logout{margin-left:14px;background:none;border:none;padding:4px 0;font-size:14px;font-weight:400;color:#765d54;text-decoration:underline}
+#logout:hover{background:none;color:#392f2b}
+#login{width:min(92%,390px)}
+#login h2{margin:0 0 6px}
+#login>p{margin:0 0 16px}
+#login label{display:grid;gap:6px;font-size:14px}
+#login input{width:100%}
+#loginErr{color:#a9301c;font-size:14px;min-height:21px;margin:8px 0 0}
+.loginActions{display:flex;justify-content:flex-end;margin-top:10px}
+#loginSubmit{background:#694b41;color:white;border-color:#694b41}
+@media(max-width:720px){#logout{margin-left:8px;font-size:12px}}

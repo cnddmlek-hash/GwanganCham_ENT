@@ -1,0 +1,12 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>광안참이비인후과의원 · 홈페이지 관리</title><link rel="stylesheet" href="admin.css"></head>
+<body><header><div class="logo"><img src="../clinic.png" alt="광안참이비인후과의원"></div><b>홈페이지 관리</b><span id="identity">관리자</span><button id="logout" type="button">로그아웃</button></header>
+<div id="demo" hidden>체험용 미리보기 모드입니다. 변경 내용은 이 화면에서만 유지되고 실제 홈페이지에는 반영되지 않습니다.</div>
+<div class="layout"><aside><small>병원 정보</small><nav></nav><a id="site" href="../" target="_blank">홈페이지 열기 ↗</a></aside>
+<main><div class="top"><div><small id="status" role="status">불러오는 중…</small><h1></h1></div><button id="add">항목 추가</button></div>
+<p id="hint"></p><form id="editor"></form>
+<div class="actions"><button id="preview">미리보기</button><button id="save">초안 저장</button><button id="publish">홈페이지 반영</button></div>
+<p id="err" role="alert"></p></main>
+<section id="screen"><div class="tools"><b>미리보기</b><button id="device">PC 보기</button><button id="expand">크게 보기</button></div><div class="stage"><iframe title="환자용 홈페이지 미리보기"></iframe></div></section></div>
+<dialog id="confirmDialog"><h2>홈페이지에 반영할까요?</h2><p>여섯 메뉴의 변경 내용이 함께 반영됩니다. 사이트의 접근 권한은 유지됩니다.</p><button id="cancel">취소</button> <button id="confirm">반영하기</button></dialog>
+<dialog id="login"><h2>관리자 로그인</h2><p>홈페이지 관리 비밀번호를 입력해 주세요.</p><form id="loginForm"><label>비밀번호<input id="pw" type="password" autocomplete="current-password" required></label><p id="loginErr" role="alert"></p><div class="loginActions"><button id="loginSubmit" type="submit">로그인</button></div></form></dialog>
+<script src="../model.js"></script><script src="../config.js"></script><script src="admin.js"></script></body></html>
