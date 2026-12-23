@@ -26,7 +26,7 @@ function doGet(e) {
     const action = String((e && e.parameter && e.parameter.action) || '');
     const sheet = getConfigSheet_();
     if (action === 'live') {
-      const live = readJson_(readConfig_(sheet).live);
+      const live = readConfig_(sheet).live;
       if (!live) return fail_(500, 'NO_LIVE', '게시된 홈페이지 데이터가 없습니다.');
       return json_(live);
     }
@@ -59,8 +59,8 @@ function doPost(e) {
     try {
       const sheet = getConfigSheet_();
       if (action === 'manage') return json_(manage_(sheet));
-      if (action === 'save') return json_(save_(sheet, body));
-      if (action === 'photo') return json_(photo_(body));
+      if (action === 'save') return save_(sheet, body);
+      if (action === 'photo') return photo_(body);
       return fail_(400, 'BAD_REQUEST', '지원하지 않는 요청입니다.');
     } finally {
       lock.releaseLock();
@@ -209,14 +209,14 @@ function save_(sheet, body) {
   setValue_(sheet, 'rev', nextRev);
   setValue_(sheet, 'updated', now);
   if (publish) setValue_(sheet, 'published', now);
-  return {
+  return json_({
     ok: true,
     draft: data,
     live: publish ? data : cfg.live,
     rev: nextRev,
     updated: now,
     published: publish ? now : cfg.published
-  };
+  });
 }
 
 function photo_(body) {
@@ -233,7 +233,7 @@ function photo_(body) {
   const file = folder.createFile(Utilities.newBlob(bytes, 'image/jpeg', 'cham-' + Date.now() + '.jpg'));
   try { file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (err) {}
   const id = file.getId();
-  return { ok: true, photo: 'https://lh3.googleusercontent.com/d/' + id, id: id };
+  return json_({ ok: true, photo: 'https://lh3.googleusercontent.com/d/' + id, id: id });
 }
 
 function getPhotoFolder_() {
