@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>광안참이비인후과</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="main.js"></script>
+</head>
+<body>
+<header>
+<button id="menu" aria-label="전체 메뉴"><svg width="31" height="20" viewBox="0 0 31 20"><path d="M0 2H31M0 10H31M0 18H31"/></svg><span>MENU</span></button>
+<a class="brand" href="#home"><img src="clinic.png" alt="광안참이비인후과의원"></a>
+<nav><a href="#visit">오시는 길</a><a class="call" href="tel:0519376000" aria-label="051-937-6000 전화 문의"><span>051-937-6000</span><b>전화 문의</b></a></nav>
+</header>
+<main>
+<section id="home"><div class="scene" role="region" aria-label="병원 공간 둘러보기">
+<div class="photos"><img class="on" src="front.webp" alt="건물 상하단을 참고해 재구성한 정면 이미지"><img src="lobby.webp" alt="접수 및 대기 공간 예시"><img src="room.webp" alt="개별 진료실 예시"></div>
+<div class="opening"><time datetime="2027-01-04">2027년 1월 4일 (월) 개원</time><div role="timer" aria-live="off"><strong id="days"></strong><span id="clock"></span></div></div>
+<div class="caption" aria-live="polite"><h1><span class="hero-logo"><img src="charm.png" alt="광안참이비인후과"></span><span id="spaceTitle"></span></h1><div id="sub">귀 · 코 · 목 진료</div></div>
+<div class="controls">
+<div class="meter"><span id="current">01</span><div><i></i></div>03</div>
+<button aria-label="이전 사진" id="prev"><svg width="22" height="22"><path d="M14 3L6 11L14 19"/></svg></button>
+<button aria-label="다음 사진" id="next"><svg width="22" height="22"><path d="M8 3L16 11L8 19"/></svg></button>
+</div>
+<a class="scroll" href="#about">SCROLL</a>
+</div></section>
+<section class="split" id="about">
+<div><small>ABOUT US</small><h2>진료는 이야기를 듣는<br>시간에서 시작됩니다.</h2>
+<p>언제부터 불편하셨는지, 일상에서 어떤 점이 가장 신경 쓰이는지 들려주세요. 광안참이비인후과에서는 궁금한 점을 하나씩 짚어 가며 진료 방향을 함께 정합니다.</p><a class="under" href="#care">진료 항목 보기</a></div>
+<img src="lobby.webp" alt="채광이 드는 대기실 예시">
+</section>
+<section class="split" id="care">
+<img src="room.webp" alt="진료실 예시">
+<div><small>OUR CARE</small><h2>진료 안내</h2>
+<details><summary>귀 진료</summary>소리가 잘 들리지 않거나 귀가 먹먹할 때, 한쪽과 양쪽 중 어디가 불편한지, 언제부터 증상이 있었는지 들려주세요.</details>
+<details><summary>코 진료</summary>코막힘, 콧물, 재채기나 후각 변화가 있는지 살펴봅니다. 증상이 심해지는 계절이나 장소가 있다면 함께 알려주세요.</details>
+<details><summary>목 진료</summary>목이 아프거나 목소리가 변했을 때, 음식을 삼키거나 말을 할 때 어떤 점이 불편한지 말씀해 주세요.</details>
+</div></section>
+<section id="visit">
+<div><small>VISIT US</small><h2>오시는 길</h2>
+<p>부산광역시 수영구 수영로 586<br><strong>MK메디컬빌딩 2층</strong></p>
+<p><strong>광안역 3번 출구</strong>에서 도보 약 40m</p>
+<a class="phone" href="tel:0519376000">051-937-6000</a>
+<p class="hours">진료시간과 주차 안내는 확정 후 게시합니다.</p>
+</div>
+<div class="directions"><button class="map" aria-label="약도 확대" onclick="document.getElementById('mapView').showModal()"><img src="map.png" alt="부산 2호선 광안역 3번 출구에서 올리브영을 지나 신협 방향으로 약 40m"></button>
+<div><button class="under" onclick="document.getElementById('mapView').showModal()">약도 확대</button>
+<a class="under" target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/부산광역시%20수영구%20수영로%20586">네이버 지도에서 보기</a></div></div>
+</section>
+<dialog id="mapView" aria-label="병원 약도"><form method="dialog"><button aria-label="닫기">×</button></form><div><img src="map.png" alt="광안역 3번 출구에서 신협 방향으로 약 40m, MK메디컬빌딩 2층"></div></dialog>
+</main>
+<footer><a href="#home" class="signature"><img src="signature.webp" alt="광안참이비인후과의원"></a><span>건물과 내부 이미지, 진료 항목은 시안용 예시입니다.</span><a href="#home">맨 위로</a></footer>
+<dialog id="drawer" aria-label="전체 메뉴"><form method="dialog"><button aria-label="닫기">×</button></form>
+<a href="#home">공간 둘러보기</a><a href="#about">병원 소개</a><a href="#care">진료 안내</a><a href="#visit">오시는 길</a><button class="book">전화 문의</button></dialog>
+<dialog id="booking" aria-label="전화 문의"><form method="dialog"><button aria-label="닫기">×</button></form><small>광안참이비인후과</small><h2>전화 문의</h2>
+<p><a class="phone" href="tel:0519376000">051-937-6000</a></p>
+<a href="#visit" class="under">약도 보기</a></dialog>
+</body></html>
