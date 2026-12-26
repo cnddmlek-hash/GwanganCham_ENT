@@ -178,3 +178,30 @@ footer{background:#7f665a}
 #closure{border-top:5px solid #b68571;max-height:85svh}
 #closure h2{font-size:28px}#closure button{margin-top:20px}
 @media(max-width:800px){.info{display:block;margin:0 6vw;padding:40px 0}.info h2{margin-bottom:18px}#staff article{align-items:start}.caption{max-width:86vw}}
+
+/* 5개 국어 선택기 · 언어별 글꼴 */
+.hleft{display:flex;align-items:center;gap:14px}
+.lang{display:flex;align-items:center;gap:4px}
+.lang button{font:600 12.5px/1.2 Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:.02em;padding:6px 9px;border-radius:999px;border:1px solid #293a4a38;background:transparent;color:var(--ink);white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+.lang button:hover{border-color:#293a4a;background:#293a4a0d}
+.lang button[aria-pressed="true"]{background:#233e56;border-color:#233e56;color:#fff}
+.langpick{display:none;position:relative;align-items:center;justify-content:center;height:30px;min-width:46px;padding:0 7px;border:1px solid #293a4a38;border-radius:999px;color:var(--ink);font:600 12.5px/1 Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:.02em;cursor:pointer;overflow:hidden;background:#fff}
+.langpick span{pointer-events:none}
+.langpick:after{content:"";pointer-events:none;width:5px;height:5px;margin-left:4px;border-right:1.3px solid currentColor;border-bottom:1.3px solid currentColor;transform:rotate(45deg) translateY(-1px);flex:none}
+.langpick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer;margin:0;border:0;padding:0}
+.langpick:focus-within{border-color:#233e56;outline:2px solid #233e5640;outline-offset:1px}
+@media(max-width:1000px){.lang{display:none}.langpick{display:inline-flex}}
+@media(max-width:800px){
+.hleft{gap:8px}
+.hleft #menu svg{width:24px}
+.brand{width:min(37vw,146px)}
+}
+/* 언어별 글꼴·줄바꿈 */
+html[lang="ja"] body,html[lang="ja"] .caption h1{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+html[lang="zh-TW"] body,html[lang="zh-TW"] .caption h1{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Heiti TC","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+html[lang="zh-CN"] body,html[lang="zh-CN"] .caption h1{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Heiti SC","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+html[lang="ja"] body,html[lang="zh-TW"] body,html[lang="zh-CN"] body{word-break:normal;overflow-wrap:break-word}
+html[lang="ja"] .caption h1,html[lang="zh-TW"] .caption h1,html[lang="zh-CN"] .caption h1{letter-spacing:-.03em}
+html[lang="en"] body{font-family:Arial,"Helvetica Neue","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+html[lang="en"] .caption h1{font-family:"Helvetica Neue",Arial,sans-serif;letter-spacing:-.025em}
+html[lang="en"] h2{letter-spacing:-.02em}

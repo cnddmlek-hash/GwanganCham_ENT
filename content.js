@@ -1,17 +1,24 @@
 const preview=new URLSearchParams(location.search).has('preview')&&parent!==window;
 const API_URL=((window.CHAM_CONFIG&&window.CHAM_CONFIG.API_URL)||'').trim();
-const formatPrice=n=>Number(n).toLocaleString('ko-KR')+'원';
-const sections=[['hours','진료시간'],['staff','의료진 소개'],['news','공지사항'],['fees','비급여 진료비']];
-let currentData,showInPreview=false;
+const L10N_C=window.CHAM_I18N;
+const trC=(key,fallback)=>L10N_C?L10N_C.t(key):(fallback==null?key:fallback);
+const trDataC=(kind,value)=>L10N_C?L10N_C.data(kind,value):value;
+const formatPrice=n=>L10N_C?L10N_C.formatPrice(n):Number(n).toLocaleString('ko-KR')+'원';
+const sections=['hours','staff','news','fees'];
+const sectionTitles={hours:'진료시간',staff:'의료진 소개',news:'공지사항',fees:'비급여 진료비'};
+let currentData,showInPreview=false,lastFocus,popupDismissed=false,popupDay='';
 function renderPublic(data,focus){
- currentData=data;showInPreview=focus==="popups";
+ currentData=data;showInPreview=focus==="popups";window.CHAM_HAS_LIVE=true;
+ if(preview)lastFocus=focus;
  const gallery=one('.photos');
  slides.length=labels.length=0;
  gallery.replaceChildren();
  data.photos.forEach(({title,photo},i)=>{
-  const img=make('img');img.alt=title;img.src=photo||"lobby.webp";gallery.append(img);slides.push(img);
-  labels.push([['광안참이비인후과','The Lounge','Consultation'][i]||'Our Space',title]);
-  if(i===1||i===2){const target=one(i===1?'#about img':'#care img');target.src=photo;target.alt=title}
+  const shown=trDataC('photos',title)||'';
+  const img=make('img');img.alt=shown;img.src=photo||"lobby.webp";gallery.append(img);slides.push(img);
+  const space=i===1?trC('gallery.title1','The Lounge'):i===2?trC('gallery.title2','Consultation'):i===0?'':trC('gallery.spaceOther','Our Space');
+  labels.push([space,shown]);
+  if(i===1||i===2){const target=one(i===1?'#about img':'#care img');target.src=photo;target.alt=shown}
  });
  gallery.style.backgroundImage='none';
  one('#total').textContent=String(slides.length).padStart(2,'0');
@@ -19,8 +26,11 @@ function renderPublic(data,focus){
  index=focus==='photos'?0:Math.min(index,slides.length-1);turn(0);
  one('#extra').replaceChildren();one('#more').replaceChildren();
  one('#quickHours').hidden=!data.hours.some(r=>r.time);
- one('.hours').textContent=data.hours.some(r=>r.time)?'주차 문의는 대표번호로 연락해 주세요.':'진료시간과 주차 안내는 확정 후 게시합니다.';
- for(const [key,title] of sections){
+ one('.hours').textContent=data.hours.some(r=>r.time)
+  ?trC('visit.hoursParking','주차 문의는 대표번호로 연락해 주세요.')
+  :trC('visit.hoursPending','진료시간과 주차 안내는 확정 후 게시합니다.');
+ for(const key of sections){
+  const title=trC('sections.'+key,sectionTitles[key]);
   const rows=data[key].filter(r=>key==='hours'?r.time.trim():true);
   if(!rows.length)continue;
   const section=make('section','','info');section.id=key;section.append(make('h2',title));
@@ -29,13 +39,13 @@ function renderPublic(data,focus){
   if(key==='news')rows.sort((a,b)=>b.date.localeCompare(a.date));
   for(const r of rows){
    const row=make(key==='news'?'details':'article');list.append(row);
-   if(key==='hours')row.append(make('strong',r.day),make('span',r.time));
+   if(key==='hours')row.append(make('strong',trDataC('days',r.day)),make('span',trDataC('times',r.time)));
    if(key==='staff'){
     if(r.photo){const img=make('img');img.src=r.photo;img.alt=r.name;row.append(img)}
-    const bio=make('div');bio.append(make('small',r.role),make('h3',r.name),make('p',r.bio));row.append(bio)
+    const bio=make('div');bio.append(make('small',trDataC('roles',r.role)),make('h3',r.name),make('p',r.bio));row.append(bio)
    }
    if(key==='news'){const summary=make('summary',r.title);summary.prepend(make('small',r.date+'  '));row.append(summary,make('p',r.body))}
-   if(key==='fees'){const item=make('div',r.item);item.append(make('small',r.note));row.append(item,make('strong',formatPrice(r.price)))}
+   if(key==='fees'){const item=make('div',trDataC('fees',r.item));item.append(make('small',trDataC('notes',r.note)));row.append(item,make('strong',formatPrice(r.price)))}
   }
  }
  if(focus){
@@ -47,13 +57,17 @@ function renderPublic(data,focus){
 }
 function showPopup(){
  one('#closure')?.remove();
- const active=currentData.popups.filter(r=>r.active&&(preview||r.start<=today()&&today()<=r.end));
+ const day=today();
+ if(popupDay!==day){popupDay=day;popupDismissed=false}
+ if(popupDismissed)return;
+ const active=currentData.popups.filter(r=>r.active&&(preview||r.start<=day&&day<=r.end));
  if(!active.length||preview&&!showInPreview)return;
- const dialog=make('dialog');dialog.id='closure';dialog.setAttribute('aria-label','휴진 안내');
- dialog.append(make('small','광안참이비인후과의원'));
+ const dialog=make('dialog');dialog.id='closure';dialog.setAttribute('aria-label',trC('closure.aria','휴진 안내'));
+ dialog.append(make('small',trC('brand.alt','광안참이비인후과의원')));
  for(const r of active)dialog.append(make("h2",r.title),make("p",r.body));
- const close=make('button','닫기','book');close.onclick=()=>dialog.close();dialog.append(close);document.body.append(dialog);dialog.showModal();
+ const close=make('button',trC('common.close','닫기'),'book');close.onclick=()=>{popupDismissed=true;dialog.close()};dialog.append(close);document.body.append(dialog);dialog.showModal();
 }
+if(L10N_C)L10N_C.onChange(()=>{if(currentData)renderPublic(currentData,preview?lastFocus:undefined)});
 if(preview){
  one('#manageLink').hidden=true;
  window.addEventListener('message',e=>{
@@ -69,5 +83,5 @@ if(preview){
    .then(v=>{if(v&&!v.error&&Array.isArray(v.hours)&&Array.isArray(v.photos)&&v.photos.length)renderPublic(v)})
    .catch(()=>{});
  }
- setInterval(()=>{if(currentData&&today()!==day){day=today();showPopup()}},15000)
+ setInterval(()=>{if(currentData&&today()!==day){day=today();popupDismissed=false;showPopup()}},15000)
 }

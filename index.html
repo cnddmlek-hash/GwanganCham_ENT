@@ -4,56 +4,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>광안참이비인후과</title>
+<meta name="description" id="metaDesc" content="부산 수영구 광안역 3번 출구에서 도보 약 40m, MK메디컬빌딩 2층 광안참이비인후과. 2027년 1월 4일(월) 개원. 귀·코·목 진료, 진료시간 및 오시는 길 안내.">
 <link rel="stylesheet" href="style.css">
-<script defer src="model.js"></script><script defer src="main.js"></script>
+<script defer src="model.js"></script><script defer src="i18n.js"></script><script defer src="main.js"></script>
 </head>
 <body>
 <header>
-<button id="menu" aria-label="전체 메뉴"><svg width="31" height="20" viewBox="0 0 31 20"><path d="M0 2H31M0 10H31M0 18H31"/></svg><span>MENU</span></button>
-<a class="brand" href="#home"><img src="clinic.png" alt="광안참이비인후과의원"></a>
-<nav><a id="quickHours" hidden href="#hours">진료시간</a><a href="#visit">오시는 길</a><a class="call" href="tel:0519376000" aria-label="051-937-6000 전화 문의"><span>051-937-6000</span><b>전화 문의</b></a></nav>
+<div class="hleft">
+<button id="menu" aria-label="전체 메뉴" data-i18n-aria="nav.menuAria"><svg width="31" height="20" viewBox="0 0 31 20"><path d="M0 2H31M0 10H31M0 18H31"/></svg><span>MENU</span></button>
+<div class="lang" role="group" aria-label="Language">
+<button type="button" data-lang="ko" aria-label="한국어" title="한국어" aria-pressed="true">KO</button>
+<button type="button" data-lang="ja" aria-label="日本語" title="日本語" aria-pressed="false">JA</button>
+<button type="button" data-lang="zh-TW" aria-label="繁體中文" title="繁體中文" aria-pressed="false">繁</button>
+<button type="button" data-lang="zh-CN" aria-label="简体中文" title="简体中文" aria-pressed="false">简</button>
+<button type="button" data-lang="en" aria-label="English" title="English" aria-pressed="false">EN</button>
+</div>
+<label class="langpick"><span id="langCode">KO</span><select id="langSelect" aria-label="Language"><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh-TW">繁體中文</option><option value="zh-CN">简体中文</option><option value="en">English</option></select></label>
+</div>
+<a class="brand" href="#home"><img src="clinic.png" alt="광안참이비인후과의원" data-i18n-alt="brand.alt"></a>
+<nav><a id="quickHours" hidden href="#hours" data-i18n="nav.hours">진료시간</a><a href="#visit" data-i18n="nav.visit">오시는 길</a><a class="call" href="tel:0519376000" aria-label="051-937-6000 전화 문의" data-i18n-aria="nav.callAria"><span>051-937-6000</span><b data-i18n="nav.callShort">전화 문의</b></a></nav>
 </header>
 <main>
-<section id="home"><div class="scene" role="region" aria-label="병원 공간 둘러보기">
-<div class="photos"><img class="on" src="front.webp" alt="건물 상하단을 참고해 재구성한 정면 이미지"><img src="lobby.webp" alt="접수 및 대기 공간 예시"><img src="room.webp" alt="개별 진료실 예시"></div>
-<div class="opening"><time datetime="2027-01-04">2027년 1월 4일 (월) 개원</time><div role="timer" aria-live="off"><strong id="days"></strong><span id="clock"></span></div></div>
-<div class="caption" aria-live="polite"><h1><span class="hero-logo"><img src="charm.png" alt="광안참이비인후과"></span><span id="spaceTitle"></span></h1><div id="sub">귀 · 코 · 목 진료</div></div>
+<section id="home"><div class="scene" role="region" aria-label="병원 공간 둘러보기" data-i18n-aria="hero.sceneAria">
+<div class="photos"><img class="on" src="front.webp" alt="건물 상하단을 참고해 재구성한 정면 이미지" data-i18n-alt="hero.photo1Alt"><img src="lobby.webp" alt="접수 및 대기 공간 예시" data-i18n-alt="hero.photo2Alt"><img src="room.webp" alt="개별 진료실 예시" data-i18n-alt="hero.photo3Alt"></div>
+<div class="opening"><time datetime="2027-01-04" data-i18n="hero.opening">2027년 1월 4일 (월) 개원</time><div role="timer" aria-live="off"><strong id="days"></strong><span id="clock"></span></div></div>
+<div class="caption" aria-live="polite"><h1><span class="hero-logo"><img src="charm.png" alt="광안참이비인후과" data-i18n-alt="brand.alt"></span><span id="spaceTitle"></span></h1><div id="sub">귀 · 코 · 목 진료</div></div>
 <div class="controls">
 <div class="meter"><span id="current">01</span><div><i></i></div><span id="total">03</span></div>
-<button aria-label="이전 사진" id="prev"><svg width="22" height="22"><path d="M14 3L6 11L14 19"/></svg></button>
-<button aria-label="다음 사진" id="next"><svg width="22" height="22"><path d="M8 3L16 11L8 19"/></svg></button>
+<button aria-label="이전 사진" id="prev" data-i18n-aria="controls.prevAria"><svg width="22" height="22"><path d="M14 3L6 11L14 19"/></svg></button>
+<button aria-label="다음 사진" id="next" data-i18n-aria="controls.nextAria"><svg width="22" height="22"><path d="M8 3L16 11L8 19"/></svg></button>
 </div>
 <a class="scroll" href="#about">SCROLL</a>
 </div></section>
 <section class="split" id="about">
-<div><small>ABOUT US</small><h2>진료는 이야기를 듣는<br>시간에서 시작됩니다.</h2>
-<p>언제부터 불편하셨는지, 일상에서 어떤 점이 가장 신경 쓰이는지 들려주세요. 광안참이비인후과에서는 궁금한 점을 하나씩 짚어 가며 진료 방향을 함께 정합니다.</p><a class="under" href="#care">진료 항목 보기</a></div>
-<img src="lobby.webp" alt="채광이 드는 대기실 예시">
+<div><small>ABOUT US</small><h2 data-i18n-html="about.title">진료는 이야기를 듣는<br>시간에서 시작됩니다.</h2>
+<p data-i18n="about.body">언제부터 불편하셨는지, 일상에서 어떤 점이 가장 신경 쓰이는지 들려주세요. 광안참이비인후과에서는 궁금한 점을 하나씩 짚어 가며 진료 방향을 함께 정합니다.</p><a class="under" href="#care" data-i18n="about.link">진료 항목 보기</a></div>
+<img src="lobby.webp" alt="채광이 드는 대기실 예시" data-i18n-alt="about.imgAlt">
 </section>
 <section class="split" id="care">
-<img src="room.webp" alt="진료실 예시">
-<div><small>OUR CARE</small><h2>진료 안내</h2>
-<details><summary>귀 진료</summary>소리가 잘 들리지 않거나 귀가 먹먹할 때, 한쪽과 양쪽 중 어디가 불편한지, 언제부터 증상이 있었는지 들려주세요.</details>
-<details><summary>코 진료</summary>코막힘, 콧물, 재채기나 후각 변화가 있는지 살펴봅니다. 증상이 심해지는 계절이나 장소가 있다면 함께 알려주세요.</details>
-<details><summary>목 진료</summary>목이 아프거나 목소리가 변했을 때, 음식을 삼키거나 말을 할 때 어떤 점이 불편한지 말씀해 주세요.</details>
+<img src="room.webp" alt="진료실 예시" data-i18n-alt="care.imgAlt">
+<div><small>OUR CARE</small><h2 data-i18n="care.title">진료 안내</h2>
+<details><summary data-i18n="care.ear.title">귀 진료</summary><span data-i18n="care.ear.desc">소리가 잘 들리지 않거나 귀가 먹먹할 때, 한쪽과 양쪽 중 어디가 불편한지, 언제부터 증상이 있었는지 들려주세요.</span></details>
+<details><summary data-i18n="care.nose.title">코 진료</summary><span data-i18n="care.nose.desc">코막힘, 콧물, 재채기나 후각 변화가 있는지 살펴봅니다. 증상이 심해지는 계절이나 장소가 있다면 함께 알려주세요.</span></details>
+<details><summary data-i18n="care.throat.title">목 진료</summary><span data-i18n="care.throat.desc">목이 아프거나 목소리가 변했을 때, 음식을 삼키거나 말을 할 때 어떤 점이 불편한지 말씀해 주세요.</span></details>
 </div></section>
 <div id="extra"></div><section id="visit">
-<div><small>VISIT US</small><h2>오시는 길</h2>
-<p>부산광역시 수영구 수영로 586<br><strong>MK메디컬빌딩 2층</strong></p>
-<p><strong>광안역 3번 출구</strong>에서 도보 약 40m</p>
+<div><small>VISIT US</small><h2 data-i18n="visit.title">오시는 길</h2>
+<p data-i18n-html="visit.address">부산광역시 수영구 수영로 586<br><strong>MK메디컬빌딩 2층</strong></p>
+<p data-i18n-html="visit.exit"><strong>광안역 3번 출구</strong>에서 도보 약 40m</p>
 <a class="phone" href="tel:0519376000">051-937-6000</a>
-<p class="hours">진료시간과 주차 안내는 확정 후 게시합니다.</p>
+<p class="hours" data-i18n="visit.hoursPending">진료시간과 주차 안내는 확정 후 게시합니다.</p>
 </div>
-<div class="directions"><button class="map" aria-label="약도 확대" onclick="document.getElementById('mapView').showModal()"><img src="map.png" alt="부산 2호선 광안역 3번 출구에서 올리브영을 지나 신협 방향으로 약 40m"></button>
-<div><button class="under" onclick="document.getElementById('mapView').showModal()">약도 확대</button>
-<a class="under" target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/부산광역시%20수영구%20수영로%20586">네이버 지도에서 보기</a></div></div>
+<div class="directions"><button class="map" aria-label="약도 확대" data-i18n-aria="visit.mapAria" onclick="document.getElementById('mapView').showModal()"><img src="map.png" alt="부산 2호선 광안역 3번 출구에서 올리브영을 지나 신협 방향으로 약 40m" data-i18n-alt="visit.mapAlt"></button>
+<div><button class="under" onclick="document.getElementById('mapView').showModal()" data-i18n="visit.mapAria">약도 확대</button>
+<a class="under" target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/부산광역시%20수영구%20수영로%20586" data-i18n="visit.naver">네이버 지도에서 보기</a></div></div>
 </section>
-<dialog id="mapView" aria-label="병원 약도"><form method="dialog"><button aria-label="닫기">×</button></form><div><img src="map.png" alt="광안역 3번 출구에서 신협 방향으로 약 40m, MK메디컬빌딩 2층"></div></dialog>
+<dialog id="mapView" aria-label="병원 약도" data-i18n-aria="visit.mapDialogAria"><form method="dialog"><button aria-label="닫기" data-i18n-aria="common.close">×</button></form><div><img src="map.png" alt="광안역 3번 출구에서 신협 방향으로 약 40m, MK메디컬빌딩 2층" data-i18n-alt="visit.mapDialogAlt"></div></dialog>
 </main>
-<footer><a href="#home" class="signature"><img src="signature.webp" alt="광안참이비인후과의원"></a><a href="admin/" id="manageLink">관리자 로그인</a><a href="#home">맨 위로</a></footer>
-<dialog id="drawer" aria-label="전체 메뉴"><form method="dialog"><button aria-label="닫기">×</button></form>
-<a href="#home">공간 둘러보기</a><a href="#about">병원 소개</a><a href="#care">진료 안내</a><div id="more"></div><a href="#visit">오시는 길</a><button class="book">전화 문의</button></dialog>
-<dialog id="booking" aria-label="전화 문의"><form method="dialog"><button aria-label="닫기">×</button></form><small>광안참이비인후과</small><h2>전화 문의</h2>
+<footer><a href="#home" class="signature"><img src="signature.webp" alt="광안참이비인후과의원" data-i18n-alt="brand.alt"></a><a href="admin/" id="manageLink" data-i18n="footer.admin">관리자 로그인</a><a href="#home" data-i18n="footer.top">맨 위로</a></footer>
+<dialog id="drawer" aria-label="전체 메뉴" data-i18n-aria="drawer.aria"><form method="dialog"><button aria-label="닫기" data-i18n-aria="common.close">×</button></form>
+<a href="#home" data-i18n="drawer.home">공간 둘러보기</a><a href="#about" data-i18n="drawer.about">병원 소개</a><a href="#care" data-i18n="drawer.care">진료 안내</a><div id="more"></div><a href="#visit" data-i18n="drawer.visit">오시는 길</a><button class="book" data-i18n="nav.callShort">전화 문의</button></dialog>
+<dialog id="booking" aria-label="전화 문의" data-i18n-aria="booking.aria"><form method="dialog"><button aria-label="닫기" data-i18n-aria="common.close">×</button></form><small data-i18n="meta.title">광안참이비인후과</small><h2 data-i18n="booking.title">전화 문의</h2>
 <p><a class="phone" href="tel:0519376000">051-937-6000</a></p>
-<a href="#visit" class="under">약도 보기</a></dialog>
+<a href="#visit" class="under" data-i18n="booking.map">약도 보기</a></dialog>
 <script defer src="config.js"></script><script defer src="content.js"></script></body></html>

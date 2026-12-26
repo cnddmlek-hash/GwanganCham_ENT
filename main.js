@@ -1,6 +1,16 @@
 const one = selector => document.querySelector(selector);
+const I18N = window.CHAM_I18N;
+const tr = (key, fallback) => I18N ? I18N.t(key) : (fallback == null ? key : fallback);
 const slides = [...document.querySelectorAll('.photos img')];
-const labels = [['광안참이비인후과','귀 · 코 · 목 진료'],['The Lounge','접수 · 대기 공간'],['Consultation','진료실']];
+// 갤러리 캡션: [공간 이름, 설명]. content.js가 원격 사진 데이터로 다시 채운다.
+function defaultLabels() {
+  return [
+    ['', tr('gallery.sub0', '귀 · 코 · 목 진료')],
+    [tr('gallery.title1', 'The Lounge'), tr('gallery.sub1', '접수 · 대기 공간')],
+    [tr('gallery.title2', 'Consultation'), tr('gallery.sub2', '진료실')]
+  ];
+}
+const labels = defaultLabels();
 let index = 0;
 function turn(n) {
   index = (index+n+slides.length)%slides.length;
@@ -59,7 +69,7 @@ const openingDate = Date.parse('2027-01-04T00:00:00+09:00');
 function openingState(now) {
   const remaining = openingDate - now;
   if (remaining <= -86400000) return null;
-  if (remaining <= 0) return ['오늘 개원', ''];
+  if (remaining <= 0) return [tr('hero.today', '오늘 개원'), '']; 
   const seconds = Math.floor(remaining / 1000);
   const clock = [Math.floor(seconds/3600)%24, Math.floor(seconds/60)%60, seconds%60]
     .map(value => String(value).padStart(2,'0')).join(':');
@@ -78,3 +88,16 @@ function renderCountdown() {
 window.addEventListener('pageshow',renderCountdown);
 document.addEventListener('visibilitychange',renderCountdown);
 renderCountdown();
+
+// 언어가 바뀌면 갤러리 캡션·카운트다운 문구를 새 언어로 다시 그린다.
+// (원격 CMS 데이터가 이미 적용된 경우에는 content.js가 이어서 다시 그린다.)
+if (I18N) {
+  I18N.onChange(() => {
+    if (!window.CHAM_HAS_LIVE) {
+      labels.length = 0;
+      labels.push(...defaultLabels());
+    }
+    turn(0);
+    renderCountdown();
+  });
+}
