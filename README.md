@@ -4,7 +4,8 @@
 - 관리자 페이지: https://cnddmlek-hash.github.io/GwanganCham_ENT/admin/
 
 ## 구성
-- `index.html` · `style.css` · `main.js` · `model.js` · `content.js` — 환자용 홈페이지
+- `index.html` · `style.css` · `main.js` · `model.js` · `content.js` · `space.js` — 환자용 홈페이지
+- `spaces/` — 공간 안내(#space) 갤러리 이미지 (실제 완공 전 인테리어 3D 제안 이미지, WebP). 카드를 누르면 `#spaceView` 라이트박스로 크게 봅니다.
 - `config.js` — 관리자 백엔드(Google Apps Script 웹 앱) 주소 `API_URL` 한 줄 설정
 - `admin/` — 무료 관리자 페이지 (진료시간 · 의료진 · 병원 사진 · 공지사항 · 휴진 팝업 · 비급여 가격)
 - `apps-script/Code.gs` · `apps-script/SETUP.md` — Google Sheets + Apps Script 백엔드와 5단계 연결 안내
