@@ -7,7 +7,7 @@ function defaultLabels() {
   return [
     ['', tr('gallery.sub0', '귀 · 코 · 목 진료')],
     [tr('gallery.title1', 'The Lounge'), tr('gallery.sub1', '접수 · 대기 공간')],
-    [tr('gallery.title2', 'Consultation'), tr('gallery.sub2', '진료실')]
+    [tr('gallery.title2', 'Waiting Lounge'), tr('gallery.sub2', '진료실 앞 대기 공간')]
   ];
 }
 const labels = defaultLabels();
